@@ -122,3 +122,36 @@ stages:
       hash: md5
       md5: c93bc8bfd2741e68406b825655422904
       size: 3723392
+  build_extra_data:
+    cmd: uv run python scripts/build_extra_data.py --config 
+      configs/extra_data.yaml
+    deps:
+    - path: configs/extra_data.yaml
+      hash: md5
+      md5: e44b8c640fff3c781a0ecbdea1ed61ca
+      size: 489
+    - path: data/processed/kaggle_test.csv
+      hash: md5
+      md5: 3c136eb1169a76741e2f5b9beec9d43e
+      size: 1180141
+    - path: data/processed/train_split.csv
+      hash: md5
+      md5: 95bdbffe8d5b8efb2f2704a7127d32d2
+      size: 2205684
+    - path: data/processed/val_split.csv
+      hash: md5
+      md5: c5bb1e7fd2a70e4f2f9821a356e21c8d
+      size: 566021
+    - path: scripts/build_extra_data.py
+      hash: md5
+      md5: 30c3def8ac49e45550428fdfdf844d5f
+      size: 5482
+    outs:
+    - path: data/processed/extra_metadata.json
+      hash: md5
+      md5: e3b0bf2e3f211fee6cd4a79acd234c87
+      size: 980
+    - path: data/processed/extra_train.csv
+      hash: md5
+      md5: a5ebb887c23d6e25fce05f9f8a696195
+      size: 34596960
