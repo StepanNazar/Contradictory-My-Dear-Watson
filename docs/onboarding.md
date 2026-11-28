@@ -300,3 +300,58 @@ Local only:
   models/current/
   mlruns/
 ```
+
+## 13. Run Notebooks On Google Colab (GPU)
+
+Use Colab when a notebook is too slow on CPU. The whole repository is cloned into Colab, so notebooks keep importing `helpers/` and reading `../data/...` exactly like locally. Nothing has to be copied by hand.
+
+The notebook you want to run must be pushed to GitHub first (any branch).
+
+### One-time: add Colab secrets
+
+1. Open [colab.research.google.com](https://colab.research.google.com) and create a new notebook.
+2. In the left sidebar click the key icon (**Secrets**).
+3. Add two secrets and switch on **Notebook access** for both:
+
+```text
+DAGSHUB_USER   your DagsHub username
+DAGSHUB_TOKEN  your DagsHub access token (same as in .env)
+```
+
+Secrets stay in your Google account, so the notebook can be shared without leaking tokens.
+
+### Every run
+
+1. **Runtime -> Change runtime type -> T4 GPU -> Save.**
+2. **File -> Open notebook -> GitHub**, paste `https://github.com/StepanNazar/Contradictory-My-Dear-Watson`, pick the branch and the notebook (for example `notebooks/08_lstm_nli.ipynb`).
+3. Insert a new code cell at the very top, set `BRANCH`, and paste:
+
+```python
+BRANCH = 'main'
+
+import os
+import sys
+from google.colab import userdata
+
+os.environ['MLFLOW_TRACKING_USERNAME'] = userdata.get('DAGSHUB_USER')
+os.environ['MLFLOW_TRACKING_PASSWORD'] = userdata.get('DAGSHUB_TOKEN')
+token = userdata.get('DAGSHUB_TOKEN')
+
+!rm -rf /content/repo
+!git clone -q -b {BRANCH} https://github.com/StepanNazar/Contradictory-My-Dear-Watson.git /content/repo
+%cd /content/repo
+!pip install -q "mlflow>=2.17" "dvc[s3]>=3.59" python-dotenv
+!dvc remote modify origin --local access_key_id {token}
+!dvc remote modify origin --local secret_access_key {token}
+!dvc pull -q -r origin data/raw.dvc data/processed/train_split.csv data/processed/val_split.csv data/processed/kaggle_test.csv data/processed/split_metadata.json
+sys.path.insert(0, '/content/repo')
+%cd /content/repo/notebooks
+```
+
+4. **Runtime -> Run all.** The notebook detects the GPU (`Device: cuda`) and logs runs to DagsHub MLflow.
+
+Notes:
+
+- `torch`, `transformers`, `pandas` and `scikit-learn` are preinstalled in Colab. Install only what a notebook additionally needs (for example `!pip install -q xgboost optuna`).
+- Changes made in Colab are not saved to the repository. To keep notebook edits, use **File -> Download -> .ipynb**, put the file into your local clone and commit it from there (with `nbstripout` installed).
+- Files written to `../submissions/` disappear when the Colab session ends. They are also logged to MLflow, so download them from there.
