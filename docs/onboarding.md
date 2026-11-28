@@ -333,20 +333,29 @@ import os
 import sys
 from google.colab import userdata
 
-os.environ['MLFLOW_TRACKING_USERNAME'] = userdata.get('DAGSHUB_USER')
-os.environ['MLFLOW_TRACKING_PASSWORD'] = userdata.get('DAGSHUB_TOKEN')
+user = userdata.get('DAGSHUB_USER')
 token = userdata.get('DAGSHUB_TOKEN')
+assert user and token, 'Secrets DAGSHUB_USER / DAGSHUB_TOKEN are empty or Notebook access is off'
+os.environ['MLFLOW_TRACKING_USERNAME'] = user
+os.environ['MLFLOW_TRACKING_PASSWORD'] = token
 
+%cd /content
 !rm -rf /content/repo
 !git clone -q -b {BRANCH} https://github.com/StepanNazar/Contradictory-My-Dear-Watson.git /content/repo
 %cd /content/repo
 !pip install -q "mlflow>=2.17" "dvc[s3]>=3.59" python-dotenv
 !dvc remote modify origin --local access_key_id {token}
 !dvc remote modify origin --local secret_access_key {token}
-!dvc pull -q -r origin data/raw.dvc data/processed/train_split.csv data/processed/val_split.csv data/processed/kaggle_test.csv data/processed/split_metadata.json
+!dvc pull -q -r origin data/raw.dvc prepare_splits
+
+for name in ['train_split.csv', 'val_split.csv', 'kaggle_test.csv']:
+    assert os.path.exists(f'data/processed/{name}'), f'{name} was not pulled, check the dvc pull output'
+
 sys.path.insert(0, '/content/repo')
 %cd /content/repo/notebooks
 ```
+
+`dvc pull` takes the **stage name** (`prepare_splits`) for files produced by a `dvc.yaml` stage. Passing their file paths instead silently pulls nothing. Add more stage names when a notebook needs other DVC outputs.
 
 4. **Runtime -> Run all.** The notebook detects the GPU (`Device: cuda`) and logs runs to DagsHub MLflow.
 
