@@ -1,0 +1,5 @@
+outs:
+- md5: c287f2d803bf4115caae7e6b0ebd842e
+  size: 15959168
+  hash: md5
+  path: test_hypothesis_paraphrase.npy

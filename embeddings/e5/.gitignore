@@ -4,3 +4,13 @@
 /val_hypothesis.npy
 /test_premise.npy
 /test_hypothesis.npy
+/test_hypothesis_paraphrase.npy
+/test_joint_sep_paraphrase.npy
+/test_premise_paraphrase.npy
+/train_hypothesis_augmented.npy
+/train_joint_sep_paraphrase.npy
+/train_premise_augmented.npy
+/train_premise_paraphrase.npy
+/val_hypothesis_paraphrase.npy
+/val_joint_sep_paraphrase.npy
+/val_premise_paraphrase.npy
