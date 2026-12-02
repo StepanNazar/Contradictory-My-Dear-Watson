@@ -14,3 +14,12 @@
 /val_hypothesis_paraphrase.npy
 /val_joint_sep_paraphrase.npy
 /val_premise_paraphrase.npy
+/test_h_fixed_cc2_ov25.npy
+/test_joint_sep.npy
+/test_p_fixed_cc2_ov25.npy
+/train_h_fixed_cc2_ov25.npy
+/train_joint_sep.npy
+/train_p_fixed_cc2_ov25.npy
+/val_h_fixed_cc2_ov25.npy
+/val_joint_sep.npy
+/val_p_fixed_cc2_ov25.npy
