@@ -16,6 +16,7 @@
         <div class="tabs">
             <button class="tab-btn active" onclick="openTab(event, 'nli-single')">Single Prediction</button>
             <button class="tab-btn" onclick="openTab(event, 'contradiction-batch')">Text Contradictions</button>
+            <button class="tab-btn" onclick="openTab(event, 'message-classifier')">Message Classifier</button>
         </div>
 
         <!-- Single Prediction Tab -->
@@ -94,10 +95,34 @@
             </div>
         </div>
 
+        <div id="message-classifier" class="tab-content">
+            <form id="classifier-form" class="card">
+                <div class="form-group">
+                    <label for="classifier-language">Language</label>
+                    <select id="classifier-language"></select>
+                </div>
+                <div class="form-group">
+                    <label for="classifier-message">Message</label>
+                    <textarea id="classifier-message" required placeholder="Buy our product today and get 50% off!"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="classifier-categories">Categories</label>
+                    <p id="category-help">Enter one category per line. Describe each in the language of the message. You can add a short name before a colon.</p>
+                    <textarea id="classifier-categories" rows="5" required aria-describedby="category-help">Promotion: The sender offers a product for sale.
+Question: The sender asks for information.
+Complaint: The sender is unhappy with a product or service.
+Thanks: The sender expresses gratitude.</textarea>
+                </div>
+                <button class="primary-btn" type="submit">Classify message</button>
+            </form>
+            <div class="result-card hidden" id="classifier-result" role="status"></div>
+        </div>
+
         <footer>
             <p>Powered by Stacked Ensemble Model (intfloat/multilingual-e5-small -> (XGB + LGBM + SVM) -> XGB meta model)</p>
         </footer>
     </div>
     <script src="/ui/app.js"></script>
+    <script type="module" src="/ui/classifier.js"></script>
 </body>
 </html>
