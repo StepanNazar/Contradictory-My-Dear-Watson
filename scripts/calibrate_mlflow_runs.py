@@ -53,9 +53,9 @@ RUNS_TO_COMPARE = [
         "label": "Label Smoothed (77.8%, smoothing=0.16)",
     },
     {
-        "run_id": "f26a75d322364c84b5feb3cf8b26a9e6",
-        "alias": "lora_mdeberta_88pct",
-        "label": "LoRA mDeBERTa-v3 (88.0%)",
+        "run_id": "ad688b37ea4f46819e4fd0bdae6d03b5",
+        "alias": "lora_mdeberta_87_2pct",
+        "label": "LoRA mDeBERTa-v3 (87.17%)",
     },
 
 ]
