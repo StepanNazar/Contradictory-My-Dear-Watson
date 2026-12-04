@@ -1,0 +1,6 @@
+outs:
+- md5: a09c0b20044ee47ecdc7f772f46b3576.dir
+  size: 5322631768
+  nfiles: 6
+  hash: md5
+  path: xlm_roberta_base_seq
