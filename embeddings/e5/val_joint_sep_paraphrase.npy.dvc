@@ -1,0 +1,5 @@
+outs:
+- md5: ad3d3943e8085617ecaf9eea40580171
+  size: 7446656
+  hash: md5
+  path: val_joint_sep_paraphrase.npy

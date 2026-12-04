@@ -1,0 +1,15 @@
+/train_premise.npy
+/train_hypothesis.npy
+/val_premise.npy
+/val_hypothesis.npy
+/test_premise.npy
+/test_hypothesis.npy
+/train_h_fixed_cc2_ov25.npy
+/val_p_fixed_cc2_ov25.npy
+/train_p_fixed_cc2_ov25.npy
+/test_p_fixed_cc2_ov25.npy
+/val_joint_sep.npy
+/train_joint_sep.npy
+/test_h_fixed_cc2_ov25.npy
+/val_h_fixed_cc2_ov25.npy
+/test_joint_sep.npy

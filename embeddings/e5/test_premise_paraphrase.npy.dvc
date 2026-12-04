@@ -1,0 +1,5 @@
+outs:
+- md5: 34d307dff8fd1f5ffbd97476bc71adf0
+  size: 15959168
+  hash: md5
+  path: test_premise_paraphrase.npy

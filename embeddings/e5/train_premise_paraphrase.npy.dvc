@@ -1,0 +1,5 @@
+outs:
+- md5: f44c306002b36e6664123fb97c003650
+  size: 29786240
+  hash: md5
+  path: train_premise_paraphrase.npy

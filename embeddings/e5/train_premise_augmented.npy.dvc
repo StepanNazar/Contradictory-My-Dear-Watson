@@ -1,0 +1,5 @@
+outs:
+- md5: b8179213a99352ad0a0d5a0676dcbd7f
+  size: 44614784
+  hash: md5
+  path: train_premise_augmented.npy

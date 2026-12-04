@@ -1,0 +1,5 @@
+outs:
+- md5: 54c6da2a26bf8c5121c8f8ffe28b138d
+  size: 14893184
+  hash: md5
+  path: train_joint_sep.npy

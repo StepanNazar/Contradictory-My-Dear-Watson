@@ -1,0 +1,5 @@
+outs:
+- md5: 967a22694e0b7f87878e464cb465777a
+  size: 7979648
+  hash: md5
+  path: test_joint_sep.npy

@@ -1,0 +1,5 @@
+outs:
+- md5: bdc952e7b8fa828ff72d8cdb3a73f996
+  size: 44614784
+  hash: md5
+  path: train_hypothesis_augmented.npy

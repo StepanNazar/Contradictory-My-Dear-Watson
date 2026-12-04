@@ -32,6 +32,8 @@ dev = [
     "ipykernel>=6.29.5",
     "nbstripout>=0.7.1",
     "pytest>=8.3.3",
+    "langchain-azure-ai>=1.4.1",
+    "langchain>=1.5.2",
 ]
 
 [build-system]
