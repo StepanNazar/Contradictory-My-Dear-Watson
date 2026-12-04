@@ -2,31 +2,34 @@
 FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim AS builder
 
 WORKDIR /app
+ENV HF_HOME=/app/.cache/huggingface
 
 # Install production dependencies only
 COPY pyproject.toml uv.lock README.md ./
 RUN uv sync --frozen --no-dev --extra-index-url https://download.pytorch.org/whl/cpu
 
-# Download SentenceTransformer model and NLTK data during build
-RUN uv run --no-project python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('intfloat/multilingual-e5-small')"
-RUN uv run --no-project python -m nltk.downloader punkt punkt_tab
+# Pre-download base NLI model and NLTK data into /app/.cache
+RUN uv run --no-project python -c "from transformers import AutoTokenizer, AutoModelForSequenceClassification; m='MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7'; AutoTokenizer.from_pretrained(m); AutoModelForSequenceClassification.from_pretrained(m, num_labels=3)"
+RUN uv run --no-project python -m nltk.downloader -d /app/nltk_data punkt punkt_tab
 
 # Final stage
 FROM python:3.12-slim-bookworm
 
 WORKDIR /app
+ENV PATH="/app/.venv/bin:$PATH" \
+    HF_HOME=/app/.cache/huggingface \
+    NLTK_DATA=/app/nltk_data
 
-# Copy installed dependencies and virtual environment
+# Copy installed dependencies, cached HF model, and NLTK data
 COPY --from=builder /app/.venv /app/.venv
-ENV PATH="/app/.venv/bin:$PATH"
+COPY --from=builder /app/.cache /app/.cache
+COPY --from=builder /app/nltk_data /app/nltk_data
 
-# Copy application code and models
+# Copy application code and promoted LoRA adapter
 COPY app /app/app
 COPY helpers /app/helpers
 COPY models/current /app/models/current
 
-# Expose port
 EXPOSE 8000
 
-# Start FastAPI
 CMD ["uvicorn", "app.backend.main:app", "--host", "0.0.0.0", "--port", "8000"]

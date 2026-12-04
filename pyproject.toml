@@ -19,6 +19,9 @@ dependencies = [
     "transformers>=4.48.0",
     "uvicorn[standard]>=0.32.0",
     "xgboost>=2.1.0",
+    "peft>=0.14.0",
+    "protobuf>=5.29.0",
+    "sentencepiece>=0.2.0",
 ]
 
 [dependency-groups]
