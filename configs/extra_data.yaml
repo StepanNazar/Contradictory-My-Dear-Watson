@@ -1,0 +1,17 @@
+source:
+  hf_dataset: MoritzLaurer/multilingual-NLI-26lang-2mil7
+  languages: [ar, de, es, fr, hi, ru, sw, tr, ur, vi, zh]
+  subsets: [mnli, anli, fever, ling, wanli]
+
+sampling:
+  per_language: 9000
+  random_state: 42
+
+inputs:
+  train_split_path: data/processed/train_split.csv
+  val_split_path: data/processed/val_split.csv
+  kaggle_test_path: data/processed/kaggle_test.csv
+
+outputs:
+  extra_train_path: data/processed/extra_train.csv
+  metadata_path: data/processed/extra_metadata.json
